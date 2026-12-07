@@ -17,3 +17,15 @@ The pre-move state is tagged `pre-h8-move`.
 
 Sources: FRED (St. Louis Fed), Yahoo Finance chart API (unofficial), FINRA consolidated short interest, State Street SPDR NAV history.
 Informational only; not investment advice.
+
+## Card master trusts (`#trusts`)
+
+Monthly Form 10-D servicer reports from SEC EDGAR for COMET, DCENT, Citi CCIT, Chase CHAIT, AmEx ACCMT, BA BACCT,
+Synchrony SYCIT/CCMNT, Barclays Dryrock and Bread WFN. `fetch_trusts.py` parses each filing's Exhibit 99 with
+per-trust label specs (`mtrust/specs.py`), runs consistency checks (`mtrust/build.py`) and derives rolls/aggregates
+(`mtrust/derive.py`, marked "calc." on the page).
+
+- Parsed history is committed in `state/master_trusts_cache.json`; `web/data/trusts.json` is rebuilt from it every run.
+- The workflow step is incremental: at most one EDGAR check per 20 h, active trusts only, new 10-Ds only, 0.2 s between
+  requests, 7-minute budget, never fails the build. Override the User-Agent with the repo variable `SEC_UA`.
+- Backfill / reparse: `python3 fetch_trusts.py --full [TRUST ...]`; rebuild without network: `--rebuild`.

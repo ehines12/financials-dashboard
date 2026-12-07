@@ -52,6 +52,10 @@ def main():
         html = html.replace(alloc_tag, "")
     tsy_path = os.path.join(WEB, "data", "treasury.json")
     tsy = open(tsy_path).read() if os.path.exists(tsy_path) else "null"
+    mt_path = os.path.join(WEB, "data", "trusts.json")
+    mt = open(mt_path).read() if os.path.exists(mt_path) else "null"
+    if '<script src="trusts.js"></script>' in html:
+        html = html.replace('<script src="trusts.js"></script>', f"<script>window.__TRUST_DATA__ = {script_safe(mt)};</script>\n<script>\n{script_safe(read('trusts.js'))}\n</script>")
     html = html.replace('<script src="treasury.js"></script>', f"<script>window.__TSY_SNAPSHOT__ = {script_safe(tsy)};</script>\n<script>\n{script_safe(read('treasury.js'))}\n</script>")
     app_tag = '<script src="app.js"></script>'
     assert app_tag in html

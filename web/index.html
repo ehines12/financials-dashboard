@@ -13,10 +13,10 @@
 <header class="topbar">
   <div class="brand">
     <h1>Macro Dashboard <span class="sub">US Financials</span></h1>
-    <div class="meta">Data: FRED (St. Louis Fed); MOVE &amp; KRE prices via Yahoo Finance; KRE short interest: FINRA · <span id="updLabel">Last updated</span> <b id="updated">…</b> · <span id="okcount"></span></div>
+    <div class="meta">Data: FRED (St. Louis Fed); MOVE &amp; KRE prices via Yahoo Finance; KRE short interest: FINRA; card master trusts: SEC EDGAR 10-D · <span id="updLabel">Last updated</span> <b id="updated">…</b> · <span id="okcount"></span></div>
   </div>
   <nav class="sections">
-    <a href="#summary">Summary</a><a href="#rates">Rates &amp; Curve</a><a href="#credit">Credit</a><a href="#quality">Credit Quality</a><a href="#housing">Housing</a><a href="#labor">Labor &amp; Inflation</a><a href="#stress">Market Stress</a><a href="#positioning">Positioning</a><a href="#alloc" class="navalloc">Fin. Allocation</a>
+    <a href="#summary">Summary</a><a href="#rates">Rates &amp; Curve</a><a href="#credit">Credit</a><a href="#quality">Credit Quality</a><a href="#trusts" class="navtrust">Card Trusts</a><a href="#housing">Housing</a><a href="#labor">Labor &amp; Inflation</a><a href="#stress">Market Stress</a><a href="#positioning">Positioning</a><a href="#alloc" class="navalloc">Fin. Allocation</a>
   </nav>
   <div class="controls">
     <div class="range" id="range">
@@ -35,6 +35,7 @@
   <section class="sec" id="rates"><h2>Rates &amp; Curve</h2><div class="grid c2" data-sec="rates"></div></section>
   <section class="sec" id="credit"><h2>Credit Spreads</h2><div class="grid c3" data-sec="credit"></div></section>
   <section class="sec" id="quality"><h2>Credit Quality <span class="hint">quarterly, all commercial banks</span></h2><div class="grid c3" data-sec="quality"></div></section>
+  <section class="sec" id="trusts"><h2>Credit Card Master Trusts <span class="hint">monthly Form 10-D servicer reports, SEC EDGAR · charge-offs, delinquencies, roll rates, payment rate, yield, excess spread, receivables</span></h2><div id="mtPanel"></div></section>
   <section class="sec" id="housing"><h2>Housing</h2><div class="grid c3" data-sec="housing"></div></section>
   <section class="sec" id="labor"><h2>Labor &amp; Inflation</h2><div class="grid c3" data-sec="labor"></div></section>
   <section class="sec" id="stress"><h2>Market Stress</h2><div class="grid c2" data-sec="stress"></div></section>
@@ -56,5 +57,6 @@
 <script src="alloc.js"></script>
 <script src="app.js"></script>
 <script src="treasury.js"></script>
+<script src="trusts.js"></script>
 </body>
 </html>

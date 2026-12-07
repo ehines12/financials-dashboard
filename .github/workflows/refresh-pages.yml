@@ -84,6 +84,15 @@ jobs:
         continue-on-error: true
         run: python fetch_treasury.py
 
+      # Card master trusts: incremental SEC EDGAR 10-D check (at most once per 20h, only active trusts,
+      # only filings not already in the committed parsed cache; <=5 req/s; own 7-min budget). Never blocks the build.
+      - name: Card master trusts (EDGAR 10-D, incremental)
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          SEC_UA: ${{ vars.SEC_UA }}
+        run: python fetch_trusts.py
+
       - name: Per-source fetch summary
         if: always()
         run: python ci_summary.py
@@ -104,7 +113,7 @@ jobs:
             cache
           key: dashboard-data-${{ github.run_id }}
 
-      # Small commits only: FINRA short-interest history (accumulates) and a weekly heartbeat.
+      # Small commits only: FINRA short-interest history (accumulates), the parsed master-trust 10-D cache and a weekly heartbeat.
       # The heartbeat guarantees repository activity at least weekly, so GitHub does not
       # auto-disable the schedule after 60 days of inactivity.
       - name: Commit accumulated cache + heartbeat
@@ -113,9 +122,9 @@ jobs:
           date -u +%G-W%V > state/heartbeat.txt
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add cache/alloc_si.json state/heartbeat.txt
+          git add cache/alloc_si.json state/heartbeat.txt state/master_trusts_cache.json
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
-          git commit -m "data: update FINRA SI cache / heartbeat ($(date -u +%Y-%m-%dT%H:%MZ))"
+          git commit -m "data: update FINRA SI / master-trust caches / heartbeat ($(date -u +%Y-%m-%dT%H:%MZ))"
           ok=0
           for i in 1 2 3; do
             if git pull --rebase --autostash -X theirs origin main && git push origin HEAD:main; then ok=1; break; fi
