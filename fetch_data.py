@@ -372,6 +372,7 @@ SUMMARY = [
     ("Rates & Curve", "DGS30", "30Y Treasury", "bp", 0),
     ("Rates & Curve", "T10Y2Y", "2s10s (10Y − 2Y)", "bp", 0),
     ("Rates & Curve", "T10Y3M", "3m10y (10Y − 3M)", "bp", 0),
+    ("Rates & Curve", "DGS5_SOFR", "5Y − SOFR", "bp", 0),
     ("Credit Spreads", "BAMLH0A0HYM2", "ICE BofA HY OAS", "bp", -1),
     ("Credit Spreads", "BAMLC0A0CM", "ICE BofA IG OAS", "bp", -1),
     ("Credit Spreads", "BAMLC0A4CBBB", "ICE BofA BBB OAS", "bp", -1),
@@ -693,6 +694,10 @@ def main():
     if g("MORTGAGE30US") and g("DGS10"):
         add("MORT_SPREAD", "30Y mortgage minus 10Y Treasury", "%", "Weekly", "Housing",
             spread(g("MORTGAGE30US"), g("DGS10")), ["MORTGAGE30US", "DGS10"])
+    # 5Y Treasury minus SOFR: only dates where both FRED series have an observation (SOFR starts 2018-04-03)
+    if g("DGS5") and g("SOFR"):
+        add("DGS5_SOFR", "5Y Treasury minus SOFR", "%", "Daily", "Rates",
+            combine(lambda a, b: a - b, g("DGS5"), g("SOFR")), ["DGS5", "SOFR"])
 
     now = dt.datetime.now(dt.timezone.utc)
     payload = {
